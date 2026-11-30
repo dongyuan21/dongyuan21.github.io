@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="max-w-[750px] mx-auto">
+  <header class="mb-6">
+    <h1 class="text-4xl font-bold m-0">{{ page.title }}</h1>
+    {% if page.resume_subtitle %}
+    <p class="text-base text-base-content/80 mt-2 mb-0">{{ page.resume_subtitle }}</p>
+    {% endif %}
+  </header>
+  <div class="prose prose-lg prose-neutral max-w-none post-content resume-content">
+    {{ content }}
+  </div>
+  <p class="mt-10 text-sm text-base-content/70">
+    <a href="https://github.com/dongyuan21/dongyuan21/blob/main/resume-en.pdf" class="link link-hover" rel="noopener">PDF on GitHub</a>
+    ·
+    <a href="{{ '/' | relative_url }}" class="link link-hover">← 文章</a>
+  </p>
+</article>
