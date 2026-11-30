@@ -1,17 +1,12 @@
 <div class="drawer-side z-40">
   <label for="site-drawer" class="drawer-overlay" aria-label="关闭菜单"></label>
   <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
-    <div class="w-fit mx-auto mt-5 mb-4">
-      <a href="{{ '/' | relative_url }}" class="block">
-        <div class="avatar placeholder">
-          <div class="bg-primary text-primary-content rounded-full w-[8.5rem]">
-            <span class="text-3xl font-semibold tracking-tight">dy</span>
-          </div>
-        </div>
+    <div class="px-4 mt-6 mb-6 text-center">
+      <a href="{{ '/' | relative_url }}" class="text-xl font-bold leading-tight hover:text-primary">
+        {{ site.title }}
       </a>
+      <p class="text-sm mt-2 text-base-content/80">{{ site.author }}</p>
     </div>
-    <p class="text-center text-sm font-semibold px-3">{{ site.author }}</p>
-    <p class="text-center text-xs opacity-70 px-3 mb-4 leading-relaxed">{{ site.description }}</p>
 
     <ul class="menu grow shrink menu-md overflow-y-auto px-1">
       <li>

@@ -5,7 +5,7 @@ sidebar_active: home
 <article class="max-w-[750px] mx-auto">
   <div class="prose prose-lg prose-neutral max-w-none prose-headings:scroll-mt-20 prose-a:text-primary post-content">
     <h1 class="title my-2 text-4xl font-bold !mb-2">{{ page.title }}</h1>
-    <time class="text-sm opacity-70 not-prose" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+    <time class="text-sm text-base-content/80 not-prose" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
     <div class="divider my-4"></div>
     {{ content }}
   </div>
