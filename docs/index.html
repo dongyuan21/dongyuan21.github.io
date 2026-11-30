@@ -1,16 +1,47 @@
 ---
 layout: default
 title: 文章
+sidebar_active: home
 ---
-<section class="home">
-  <h1 class="home-heading">文章</h1>
-  <p class="home-intro">Agent、工具调用与工程实践笔记。</p>
-  <ul class="post-list">
-    {% for post in site.posts %}
-    <li class="post-list-item">
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+<div class="pb-6">
+  <div class="text-3xl w-full font-bold mb-2">文章</div>
+  <p class="text-base opacity-80 max-w-[42rem]">{{ site.description }}</p>
+</div>
+
+{% if site.posts.size == 0 %}
+<div class="alert bg-base-200 border-l-4 border-secondary">
+  <div>
+    <p class="font-bold">暂无文章</p>
+    <p>稍后再来看看。</p>
+  </div>
+</div>
+{% else %}
+<ul class="space-y-0">
+  {% for post in site.posts %}
+  <li>
+    <div class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[1.01] my-1">
+      <a href="{{ post.url | relative_url }}" class="block no-underline text-inherit">
+        <div class="flex flex-col md:flex-row gap-4 p-4 md:p-5">
+          <div class="grow w-full min-w-0">
+            <h2 class="text-xl font-bold leading-snug m-0">{{ post.title }}</h2>
+            <p class="py-2 text-sm opacity-75 m-0 line-clamp-3">
+              {% if post.description %}
+                {{ post.description }}
+              {% else %}
+                {{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}
+              {% endif %}
+            </p>
+            <div class="flex justify-end items-center gap-2 pt-1">
+              <time class="text-xs opacity-60 tabular-nums" datetime="{{ post.date | date_to_xmlschema }}">
+                {{ post.date | date: "%Y-%m-%d" }}
+              </time>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% unless forloop.last %}<div class="divider my-0"></div>{% endunless %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
