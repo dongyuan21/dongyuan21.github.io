@@ -9,17 +9,31 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Typography 默认给 pre 深色底+浅色字；与 lofi 浅色代码块背景冲突 → 改回深色字 */
+.prose.post-content :where(pre),
+.prose.post-content :where(pre code),
+.prose.post-content .highlighter-rouge pre,
+.prose.post-content .highlight pre,
+.prose.post-content .highlight code {
+  color: oklch(var(--bc));
+  background-color: oklch(var(--b3));
+}
+
 .prose.post-content :where(code):not(:where(pre *)) {
   font-size: 0.88em;
+  color: oklch(var(--bc));
+  background-color: oklch(var(--b2));
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
 }
 
 .prose.post-content pre {
-  background-color: oklch(var(--b3));
   border-radius: 0.5rem;
   padding: 1rem 1.1rem;
   overflow-x: auto;
   font-size: 0.82rem;
   line-height: 1.5;
+  border: 1px solid oklch(var(--b3));
 }
 
 .prose.post-content pre code {
@@ -33,8 +47,92 @@ body {
   margin-right: auto;
 }
 
-.prose.post-content table {
+/* Rouge 亮色主题（与 GitHub 浅色风格接近） */
+.post-content .highlight .c,
+.post-content .highlight .cm,
+.post-content .highlight .cp,
+.post-content .highlight .c1,
+.post-content .highlight .cs {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.post-content .highlight .err {
+  color: #24292e;
+  background-color: transparent;
+}
+
+.post-content .highlight .k,
+.post-content .highlight .kc,
+.post-content .highlight .kd,
+.post-content .highlight .kn,
+.post-content .highlight .kp,
+.post-content .highlight .kr,
+.post-content .highlight .kt {
+  color: #d73a49;
+}
+
+.post-content .highlight .o,
+.post-content .highlight .ow {
+  color: #d73a49;
+}
+
+.post-content .highlight .p,
+.post-content .highlight .w,
+.post-content .highlight .n,
+.post-content .highlight .nx,
+.post-content .highlight .py {
+  color: #24292e;
+}
+
+.post-content .highlight .s,
+.post-content .highlight .s1,
+.post-content .highlight .s2,
+.post-content .highlight .sh,
+.post-content .highlight .sx {
+  color: #032f62;
+}
+
+.post-content .highlight .na,
+.post-content .highlight .nb,
+.post-content .highlight .nc,
+.post-content .highlight .nn,
+.post-content .highlight .no,
+.post-content .highlight .nv,
+.post-content .highlight .vi {
+  color: #005cc5;
+}
+
+.post-content .highlight .nt {
+  color: #22863a;
+}
+
+.post-content .highlight .m,
+.post-content .highlight .mi,
+.post-content .highlight .mf,
+.post-content .highlight .mh,
+.post-content .highlight .mo {
+  color: #005cc5;
+}
+
+.prose.post-content table,
+.prose.resume-content table {
   display: block;
   overflow-x: auto;
   font-size: 0.9rem;
+}
+
+.prose.resume-content table {
+  width: 100%;
+}
+
+.prose.resume-content table td {
+  vertical-align: top;
+  padding: 0.35rem 0.5rem;
+}
+
+.prose.resume-content table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  color: oklch(var(--bc) / 0.75);
 }
