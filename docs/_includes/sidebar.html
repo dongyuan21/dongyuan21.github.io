@@ -34,6 +34,13 @@
       </li>
       <li>
         <a
+          href="{{ '/resume/' | relative_url }}"
+          id="nav-resume"
+          class="py-3 text-base{% if page.sidebar_active == 'resume' %} bg-base-300{% endif %}"
+        >Resume</a>
+      </li>
+      <li>
+        <a
           href="{{ '/feed.xml' | relative_url }}"
           id="nav-feed"
           class="py-3 text-base{% if page.sidebar_active == 'feed' %} bg-base-300{% endif %}"
