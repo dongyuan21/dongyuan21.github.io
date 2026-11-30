@@ -1,16 +1,27 @@
 ---
 layout: default
 title: 文章
+sidebar_active: home
 ---
-<section class="home">
-  <h1 class="home-heading">文章</h1>
-  <p class="home-intro">Agent、工具调用与工程实践笔记。</p>
-  <ul class="post-list">
-    {% for post in site.posts %}
-    <li class="post-list-item">
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+<div class="pb-6">
+  <h1 class="text-3xl w-full font-bold mb-2">文章</h1>
+  <p class="text-base text-base-content/90 max-w-[42rem]">{{ site.description }}</p>
+</div>
+
+<ul class="space-y-0">
+  {% for post in site.posts %}
+  <li>
+    <div class="rounded-lg bg-base-100 hover:shadow-md transition-shadow my-1">
+      <a href="{{ post.url | relative_url }}" class="block no-underline text-inherit">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 md:px-5">
+          <h2 class="text-lg font-bold leading-snug m-0 flex-1 min-w-0">{{ post.title }}</h2>
+          <time class="text-sm tabular-nums text-base-content/70 shrink-0" datetime="{{ post.date | date_to_xmlschema }}">
+            {{ post.date | date: "%Y-%m-%d" }}
+          </time>
+        </div>
+      </a>
+    </div>
+    {% unless forloop.last %}<div class="divider my-0"></div>{% endunless %}
+  </li>
+  {% endfor %}
+</ul>
