@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="图 5：Meta 广告投放 RSI 五层系统架构与演进路线图" role="img" viewbox="0 0 860 448" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow5-up" markerheight="5.5" markerwidth="5.5" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0284c7"></path>
+</marker>
+<marker id="arrow5-down" markerheight="5.5" markerwidth="5.5" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f2942"></path>
+</marker>
+</defs>
+<rect fill="#ffffff" height="448" rx="8" width="860" x="0" y="0"></rect>
+<!-- 左侧标题 -->
+<text fill="#0f2942" font-size="14" font-weight="700" x="20" y="28">五层系统架构（自底向上分层解耦）</text>
+<!-- 右侧标题 -->
+<text fill="#0f2942" font-size="14" font-weight="700" x="668" y="28">三阶段演进路线图</text>
+<!-- ================= 左侧五层架构 ================= -->
+<!-- Layer 5 -->
+<rect fill="#e0f2fe" height="62" rx="8" stroke="#0284c7" stroke-width="1.5" width="616" x="20" y="42"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" x="36" y="64">Layer 5 ｜ 认知进化层（LLM 批处理驱动）</text>
+<text fill="#0369a1" font-size="11" x="36" y="84">• 漏斗归因诊断（DNA + Lift） • Playbook 经验库（置信度 &amp; 30d 衰减） • E&amp;E 配比与 5 大变异算子</text>
+<!-- L4 <-> L5 箭头 -->
+<line marker-end="url(#arrow5-up)" stroke="#0284c7" stroke-width="1.5" x1="170" x2="170" y1="122" y2="107"></line>
+<text fill="#0369a1" font-size="9.5" x="178" y="118">结算实验数据包</text>
+<line marker-end="url(#arrow5-down)" stroke="#0f2942" stroke-width="1.5" x1="450" x2="450" y1="104" y2="119"></line>
+<text fill="#0f2942" font-size="9.5" x="458" y="118">决策提案 JSON</text>
+<!-- Layer 4 -->
+<rect fill="#f8fafc" height="62" rx="8" stroke="#0f2942" stroke-width="1.4" width="616" x="20" y="123"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" x="36" y="145">Layer 4 ｜ 编排与风控网关层（确定性代码）</text>
+<text fill="#334155" font-size="11" x="36" y="165">• Policy Validator 策略校验（预算上限 / ±15% 限幅） • 跨天异步状态机 • 乐观锁与断流熔断</text>
+<!-- L3 <-> L4 箭头 -->
+<line marker-end="url(#arrow5-up)" stroke="#0284c7" stroke-width="1.5" x1="170" x2="170" y1="203" y2="188"></line>
+<text fill="#0369a1" font-size="9.5" x="178" y="199">L1/L2 胜负标 &amp; 告警</text>
+<line marker-end="url(#arrow5-down)" stroke="#0f2942" stroke-width="1.5" x1="450" x2="450" y1="185" y2="200"></line>
+<text fill="#0f2942" font-size="9.5" x="458" y="199">校验通过执行指令</text>
+<!-- Layer 3 -->
+<rect fill="#f0f9ff" height="62" rx="8" stroke="#0284c7" stroke-width="1.3" width="616" x="20" y="204"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" x="36" y="226">Layer 3 ｜ 标准化评测层（确定性代码）</text>
+<text fill="#334155" font-size="11" x="36" y="246">• 7 天滑动基线（国家+系统 Lift%） • 消耗阈值触发器（1x / 3x~5x CPI） • T+24h vs T+7d 双轨校准</text>
+<!-- L2 <-> L3 箭头 -->
+<line marker-end="url(#arrow5-up)" stroke="#0284c7" stroke-width="1.5" x1="170" x2="170" y1="284" y2="269"></line>
+<text fill="#0369a1" font-size="9.5" x="178" y="280">分时消耗 &amp; 转化指标</text>
+<line marker-end="url(#arrow5-down)" stroke="#0f2942" stroke-width="1.5" x1="450" x2="450" y1="266" y2="281"></line>
+<text fill="#0f2942" font-size="9.5" x="458" y="280">ABO 标准化考场参数</text>
+<!-- Layer 2 -->
+<rect fill="#ffffff" height="62" rx="8" stroke="#64748b" stroke-width="1.3" width="616" x="20" y="285"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" x="36" y="307">Layer 2 ｜ 业务能力执行层（现有本地工程模块）</text>
+<text fill="#475569" font-size="11" x="36" y="327">• 自动化投放（ABO 1v1 &amp; Post ID 晋级） • 素材生成（绑定 Creative DNA） • 数据查询（Insights &amp; MMP）</text>
+<!-- L1 <-> L2 箭头 -->
+<line marker-end="url(#arrow5-up)" stroke="#0284c7" stroke-width="1.5" x1="170" x2="170" y1="365" y2="350"></line>
+<text fill="#0369a1" font-size="9.5" x="178" y="361">报表拉取 &amp; 归因回传</text>
+<line marker-end="url(#arrow5-down)" stroke="#0f2942" stroke-width="1.5" x1="450" x2="450" y1="347" y2="362"></line>
+<text fill="#0f2942" font-size="9.5" x="458" y="361">API 写操作 &amp; 持久化落库</text>
+<!-- Layer 1 -->
+<rect fill="#f1f5f9" height="62" rx="8" stroke="#94a3b8" stroke-width="1.3" width="616" x="20" y="366"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" x="36" y="388">Layer 1 ｜ 外部生态与持久化底座</text>
+<text fill="#475569" font-size="11" x="36" y="408">• Meta Marketing API • MMP 归因平台（Android 实时 / iOS SKAN） • 本地数据库（实验状态 &amp; 经验库表）</text>
+<!-- ================= 右侧三阶段推进阶梯 ================= -->
+<rect fill="#f8fafc" height="386" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="188" x="656" y="42"></rect>
+<!-- Phase 3（顶层进化） -->
+<rect fill="#0284c7" height="104" rx="8" width="160" x="670" y="58"></rect>
+<text fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle" x="750" y="80">Phase 3：经验与进化</text>
+<text fill="#e0f2fe" font-size="10.5" text-anchor="middle" x="750" y="98">对应 Layer 5 认知闭环</text>
+<text fill="#ffffff" font-size="10" x="682" y="118">• LLM 归因与 Playbook 更新</text>
+<text fill="#ffffff" font-size="10" x="682" y="134">• T+3 / T+7 延迟归因校准</text>
+<text fill="#ffffff" font-size="10" x="682" y="150">• E&amp;E 配比与五大算子接入</text>
+<!-- 向上演进箭头 2 -> 3 -->
+<line marker-end="url(#arrow5-up)" stroke="#0284c7" stroke-width="2" x1="750" x2="750" y1="186" y2="167"></line>
+<!-- Phase 2（中层评测与状态机） -->
+<rect fill="#1e3a5f" height="104" rx="8" width="160" x="670" y="191"></rect>
+<text fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle" x="750" y="213">Phase 2：Bench 与状态机</text>
+<text fill="#bae6fd" font-size="10.5" text-anchor="middle" x="750" y="231">对应 Layer 3 &amp; Layer 4</text>
+<text fill="#f8fafc" font-size="10" x="682" y="251">• 7 天滑动基线 Lift% 服务</text>
+<text fill="#f8fafc" font-size="10" x="682" y="267">• 1x CPI 早期机械止损</text>
+<text fill="#f8fafc" font-size="10" x="682" y="283">• L2 自动打标与 Post ID 晋级</text>
+<!-- 向上演进箭头 1 -> 2 -->
+<line marker-end="url(#arrow5-down)" stroke="#0f2942" stroke-width="2" x1="750" x2="750" y1="319" y2="300"></line>
+<!-- Phase 1（底层底座与硬护栏） -->
+<rect fill="#ffffff" height="90" rx="8" stroke="#0f2942" stroke-width="1.5" width="160" x="670" y="324"></rect>
+<text fill="#0f2942" font-size="12.5" font-weight="700" text-anchor="middle" x="750" y="346">Phase 1：沙盒与硬护栏</text>
+<text fill="#0369a1" font-size="10.5" text-anchor="middle" x="750" y="363">对应 Layer 1 &amp; Layer 2</text>
+<text fill="#334155" font-size="10" x="682" y="382">• ABO 1v1 隔离建组模板</text>
+<text fill="#334155" font-size="10" x="682" y="398">• Policy Validator 预算熔断</text>
+</svg>
