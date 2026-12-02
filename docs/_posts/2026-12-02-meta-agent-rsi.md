@@ -46,10 +46,10 @@ slug: meta-agent-rsi
 因此，第二块要补齐的能力是**把“确定性工程控制”和“LLM 认知推理”彻底拆开**，在中间加上一层硬风控网关与持久化状态机：
 
 - **`Propose -> Validate -> Execute` 三段式执行链**：
- 
-**Propose**：LLM 接收代码层算好的 Lift 数据包与历史经验，只输出严格符合 JSON Schema 的决策提案，**不直接持有任何 Meta API 写权限**。
-**Validate**：确定性代码实现的策略校验网关（Policy Validator）对提案做硬拦截——校验沙盒日预算硬上限、限制单次调价幅度不超过 `±15%`、检查前置状态是否合法。一旦检测到“有消耗无安装”的 MMP 归因断流，绕过 LLM 直接触发熔断。
-**Execute**：校验通过后，由后端执行器携带全局唯一的 `idempotency_key` 落库并调用接口。
+
+  - **Propose**：LLM 接收代码层算好的 Lift 数据包与历史经验，只输出严格符合 JSON Schema 的决策提案，**不直接持有任何 Meta API 写权限**。
+  - **Validate**：确定性代码实现的策略校验网关（Policy Validator）对提案做硬拦截——校验沙盒日预算硬上限、限制单次调价幅度不超过 `±15%`、检查前置状态是否合法。一旦检测到“有消耗无安装”的 MMP 归因断流，绕过 LLM 直接触发熔断。
+  - **Execute**：校验通过后，由后端执行器携带全局唯一的 `idempotency_key` 落库并调用接口。
 - **跨天异步状态机**：把单条实验的完整生命周期收敛为 `DRAFT -> PENDING_REVIEW -> IN_TEST_L1 -> IN_TEST_L2 -> WINNER_SCALING / KILLED / UNDER_DELIVERED -> ARCHIVED`。每次状态迁移依赖数据库乐观锁（`WHERE id = ? AND status = ?`）防重，并给测试态绑定 48 小时 `max_ttl`，防止花不动预算的僵尸实验长期占着沙盒名额。
 
 ![图 3：决策安全网关与跨天异步状态机](/assets/figures/meta-agent-rsi-gateway-state-machine.svg)
