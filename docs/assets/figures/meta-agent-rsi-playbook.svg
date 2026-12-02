@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-label="图 4：Creative DNA 归因与 Playbook 递归进化闭环" role="img" viewbox="0 0 860 324" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow4-teal" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0284c7"></path>
+</marker>
+<marker id="arrow4-navy" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f2942"></path>
+</marker>
+</defs>
+<rect fill="#ffffff" height="324" rx="8" width="860" x="0" y="0"></rect>
+<!-- 第 1 栏：素材基因与漏斗归因 -->
+<rect fill="#f8fafc" height="248" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="248" x="16" y="16"></rect>
+<rect fill="#e2e8f0" height="34" rx="10" width="248" x="16" y="16"></rect>
+<rect fill="#e2e8f0" height="14" width="248" x="16" y="36"></rect>
+<text fill="#0f2942" font-size="13" font-weight="700" text-anchor="middle" x="140" y="38">1. 素材基因与漏斗归因</text>
+<rect fill="#ffffff" height="78" rx="7" stroke="#0284c7" stroke-width="1.2" width="220" x="30" y="62"></rect>
+<text fill="#0f2942" font-size="12" font-weight="700" text-anchor="middle" x="140" y="82">Creative DNA 结构化标签</text>
+<text fill="#475569" font-size="10.5" text-anchor="middle" x="140" y="100">hook_type · core_angle · visual_style</text>
+<text fill="#475569" font-size="10.5" text-anchor="middle" x="140" y="116">pacing_audio · cta_type</text>
+<text fill="#0369a1" font-size="10" text-anchor="middle" x="140" y="131">生成期绑定 · 归因最小粒度</text>
+<rect fill="#ffffff" height="98" rx="7" stroke="#94a3b8" stroke-width="1.2" width="220" x="30" y="152"></rect>
+<text fill="#0f2942" font-size="12" font-weight="700" text-anchor="middle" x="140" y="172">确定性漏斗归因矩阵</text>
+<text fill="#334155" font-size="10.5" x="42" y="192">• Thumbstop 低 → 前 3 秒钩子失效</text>
+<text fill="#334155" font-size="10.5" x="42" y="210">• Hold Rate 低 → 中段节奏拖沓</text>
+<text fill="#be123c" font-size="10.5" x="42" y="228">• CTR 高 IPM 低 → 货不对板标题党</text>
+<text fill="#047857" font-size="10.5" x="42" y="244">• IPM 高 D7 崩 → 低质泛流量陷阱</text>
+<line marker-end="url(#arrow4-teal)" stroke="#0284c7" stroke-width="1.8" x1="266" x2="300" y1="140" y2="140"></line>
+<!-- 第 2 栏：结构化经验库 Playbook -->
+<rect fill="#f0f9ff" height="248" rx="10" stroke="#0284c7" stroke-width="1.4" width="248" x="306" y="16"></rect>
+<rect fill="#0284c7" height="34" rx="10" width="248" x="306" y="16"></rect>
+<rect fill="#0284c7" height="14" width="248" x="306" y="36"></rect>
+<text fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" x="430" y="38">2. 结构化经验库（Playbook）</text>
+<rect fill="#ffffff" height="86" rx="7" stroke="#7dd3fc" stroke-width="1.2" width="220" x="320" y="62"></rect>
+<text fill="#0f2942" font-size="12" font-weight="700" text-anchor="middle" x="430" y="82">PlaybookRule 代谢机制</text>
+<text fill="#334155" font-size="10.5" x="332" y="101">• 作用域隔离：国家 + 系统 + 产品</text>
+<text fill="#334155" font-size="10.5" x="332" y="118">• 置信度演化：初始 ≤0.4，&lt;0.2 淘汰</text>
+<text fill="#334155" font-size="10.5" x="332" y="135">• 时间自然衰减：超 30 天未验证乘 0.85</text>
+<!-- 拆分正向参考与负向硬约束 -->
+<rect fill="#ecfdf5" height="90" rx="7" stroke="#10b981" stroke-width="1.2" width="105" x="320" y="160"></rect>
+<text fill="#065f46" font-size="11.5" font-weight="700" text-anchor="middle" x="372" y="182">Top-K 正向</text>
+<text fill="#047857" font-size="10.5" text-anchor="middle" x="372" y="200">高置信度打法</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="372" y="218">作为下一轮</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="372" y="233">创意参考方向</text>
+<rect fill="#fff1f2" height="90" rx="7" stroke="#f43f5e" stroke-width="1.2" width="105" x="435" y="160"></rect>
+<text fill="#9f1239" font-size="11.5" font-weight="700" text-anchor="middle" x="487" y="182">Top-K 负向</text>
+<text fill="#be123c" font-size="10.5" text-anchor="middle" x="487" y="200">踩坑禁令规则</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="487" y="218">写入 Prompt</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="487" y="233">硬性负向约束</text>
+<line marker-end="url(#arrow4-navy)" stroke="#0f2942" stroke-width="1.8" x1="556" x2="590" y1="140" y2="140"></line>
+<!-- 第 3 栏：E&E 动态配比与五大变异算子 -->
+<rect fill="#f8fafc" height="248" rx="10" stroke="#0f2942" stroke-width="1.4" width="248" x="596" y="16"></rect>
+<rect fill="#0f2942" height="34" rx="10" width="248" x="596" y="16"></rect>
+<rect fill="#0f2942" height="14" width="248" x="596" y="36"></rect>
+<text fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle" x="720" y="38">3. E&amp;E 配比与五大变异算子</text>
+<rect fill="#ffffff" height="68" rx="7" stroke="#cbd5e1" stroke-width="1.2" width="220" x="610" y="62"></rect>
+<text fill="#0f2942" font-size="11.5" font-weight="700" text-anchor="middle" x="720" y="81">代码动态分配产能槽位</text>
+<text fill="#475569" font-size="10.5" text-anchor="middle" x="720" y="99">冷启动 0/100 · 常规期 70%利用/30%探索</text>
+<text fill="#0369a1" font-size="10.5" text-anchor="middle" x="720" y="116">衰退警报期切换 40%利用 / 60%探索</text>
+<!-- 5 个胶囊算子 -->
+<text fill="#0369a1" font-size="10.5" font-weight="700" x="614" y="148">利用型（单点控制变量）：</text>
+<rect fill="#e0f2fe" height="24" rx="12" stroke="#0284c7" stroke-width="1" width="104" x="612" y="155"></rect>
+<text fill="#0f2942" font-size="10" font-weight="600" text-anchor="middle" x="664" y="171">MUTATE_HOOK</text>
+<rect fill="#e0f2fe" height="24" rx="12" stroke="#0284c7" stroke-width="1" width="108" x="722" y="155"></rect>
+<text fill="#0f2942" font-size="10" font-weight="600" text-anchor="middle" x="776" y="171">MUTATE_CTA</text>
+<rect fill="#e0f2fe" height="24" rx="12" stroke="#0284c7" stroke-width="1" width="218" x="612" y="185"></rect>
+<text fill="#0f2942" font-size="10" font-weight="600" text-anchor="middle" x="721" y="201">MUTATE_PACING_AUDIO（节奏/音效）</text>
+<text fill="#0f2942" font-size="10.5" font-weight="700" x="614" y="225">探索型（跳出局部最优）：</text>
+<rect fill="#0f2942" height="24" rx="12" width="114" x="612" y="232"></rect>
+<text fill="#ffffff" font-size="9.5" font-weight="600" text-anchor="middle" x="669" y="248">CROSS_POLLINATE</text>
+<rect fill="#0f2942" height="24" rx="12" width="98" x="732" y="232"></rect>
+<text fill="#ffffff" font-size="9.5" font-weight="600" text-anchor="middle" x="781" y="248">NEW_CONCEPT</text>
+<!-- 底部闭环反馈线 -->
+<path d="M 720 266 L 720 296 L 140 296 L 140 268" fill="none" marker-end="url(#arrow4-teal)" stroke="#0284c7" stroke-width="1.8"></path>
+<rect fill="#0f2942" height="24" rx="12" width="276" x="292" y="283"></rect>
+<text fill="#ffffff" font-size="11.5" font-weight="600" text-anchor="middle" x="430" y="299">输出结构化生成指令 → 驱动下一代素材生成</text>
+</svg>
