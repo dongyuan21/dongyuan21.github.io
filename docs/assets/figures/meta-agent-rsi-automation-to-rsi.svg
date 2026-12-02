@@ -1,88 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg aria-label="图 1：从自动化流水线（Automation）到业务级 RSI 的演进推导" role="img" viewbox="0 0 860 330" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<marker id="arrow-slate" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
-<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"></path>
-</marker>
-<marker id="arrow-teal" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
-<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0284c7"></path>
-</marker>
-<marker id="arrow-navy" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
-<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f2942"></path>
-</marker>
-</defs>
-<!-- 背景 -->
-<rect fill="#ffffff" height="330" rx="8" width="860" x="0" y="0"></rect>
-<!-- 左栏：当前现状 -->
-<rect fill="#f8fafc" height="298" rx="10" stroke="#cbd5e1" stroke-width="1.2" width="234" x="16" y="16"></rect>
-<rect fill="#e2e8f0" height="36" rx="10" width="234" x="16" y="16"></rect>
-<rect fill="#e2e8f0" height="14" width="234" x="16" y="38"></rect>
-<text fill="#1e293b" font-size="13.5" font-weight="700" text-anchor="middle" x="133" y="39">当前现状：自动化闭环</text>
-<!-- 左栏节点 -->
-<rect fill="#ffffff" height="44" rx="7" stroke="#94a3b8" stroke-width="1.2" width="158" x="66" y="72"></rect>
-<text fill="#0f2942" font-size="13" font-weight="600" text-anchor="middle" x="145" y="92">1. 素材生成能力</text>
-<text fill="#64748b" font-size="11" text-anchor="middle" x="145" y="108">按模板批量产出视频/图片</text>
-<line marker-end="url(#arrow-slate)" stroke="#64748b" stroke-width="1.5" x1="145" x2="145" y1="116" y2="144"></line>
-<rect fill="#ffffff" height="44" rx="7" stroke="#94a3b8" stroke-width="1.2" width="158" x="66" y="148"></rect>
-<text fill="#0f2942" font-size="13" font-weight="600" text-anchor="middle" x="145" y="168">2. 自动化投放能力</text>
-<text fill="#64748b" font-size="11" text-anchor="middle" x="145" y="184">Meta API 建组/调价/启停</text>
-<line marker-end="url(#arrow-slate)" stroke="#64748b" stroke-width="1.5" x1="145" x2="145" y1="192" y2="220"></line>
-<rect fill="#ffffff" height="44" rx="7" stroke="#94a3b8" stroke-width="1.2" width="158" x="66" y="224"></rect>
-<text fill="#0f2942" font-size="13" font-weight="600" text-anchor="middle" x="145" y="244">3. 数据查询能力</text>
-<text fill="#64748b" font-size="11" text-anchor="middle" x="145" y="260">Insights 前端 &amp; MMP 转化</text>
-<!-- 左侧虚线回环：无记忆盲目重跑 -->
-<path d="M 66 246 L 44 246 L 44 94 L 62 94" fill="none" marker-end="url(#arrow-slate)" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.4"></path>
-<text fill="#64748b" font-size="11" text-anchor="middle" transform="rotate(-90 33 170)" x="33" y="170">无记忆盲目重跑</text>
-<text fill="#475569" font-size="11.5" font-weight="500" text-anchor="middle" x="133" y="296">结果未改变下一轮假设准确率</text>
-<!-- 连接箭头 1 -> 2 -->
-<line marker-end="url(#arrow-teal)" stroke="#0284c7" stroke-width="2" x1="254" x2="294" y1="165" y2="165"></line>
-<text fill="#0369a1" font-size="11" font-weight="600" text-anchor="middle" x="274" y="155">补齐</text>
-<!-- 中栏：缺失的四块核心拼图 -->
-<rect fill="#f0f9ff" height="298" rx="10" stroke="#0284c7" stroke-width="1.5" width="260" x="300" y="16"></rect>
-<rect fill="#0284c7" height="36" rx="10" width="260" x="300" y="16"></rect>
-<rect fill="#0284c7" height="14" width="260" x="300" y="38"></rect>
-<text fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle" x="430" y="39">缺失的四块核心拼图</text>
-<rect fill="#ffffff" height="48" rx="7" stroke="#7dd3fc" stroke-width="1.2" width="228" x="316" y="66"></rect>
-<text fill="#0369a1" font-size="12.5" font-weight="700" x="330" y="86">1. 分层抗噪 Bench</text>
-<text fill="#475569" font-size="11" x="330" y="104">ABO 1v1 隔离考场 + 相对基线 Lift%</text>
-<rect fill="#ffffff" height="48" rx="7" stroke="#7dd3fc" stroke-width="1.2" width="228" x="316" y="124"></rect>
-<text fill="#0369a1" font-size="12.5" font-weight="700" x="330" y="144">2. 异步状态机 &amp; 硬护栏</text>
-<text fill="#475569" font-size="11" x="330" y="162">Propose-Validate-Execute 安全跨天</text>
-<rect fill="#ffffff" height="48" rx="7" stroke="#7dd3fc" stroke-width="1.2" width="228" x="316" y="182"></rect>
-<text fill="#0369a1" font-size="12.5" font-weight="700" x="330" y="202">3. 结构化经验库 Playbook</text>
-<text fill="#475569" font-size="11" x="330" y="220">Creative DNA 归因 + 置信度演化衰减</text>
-<rect fill="#ffffff" height="48" rx="7" stroke="#7dd3fc" stroke-width="1.2" width="228" x="316" y="240"></rect>
-<text fill="#0369a1" font-size="12.5" font-weight="700" x="330" y="260">4. E&amp;E 可控变异算子</text>
-<text fill="#475569" font-size="11" x="330" y="278">动态探索配比 + 5 大单点变异算子</text>
-<!-- 连接箭头 2 -> 3 -->
-<line marker-end="url(#arrow-navy)" stroke="#0f2942" stroke-width="2" x1="564" x2="604" y1="165" y2="165"></line>
-<text fill="#0f2942" font-size="11" font-weight="600" text-anchor="middle" x="584" y="155">演进</text>
-<!-- 右栏：远景目标 -->
-<rect fill="#f8fafc" height="298" rx="10" stroke="#0f2942" stroke-width="1.5" width="234" x="610" y="16"></rect>
-<rect fill="#0f2942" height="36" rx="10" width="234" x="610" y="16"></rect>
-<rect fill="#0f2942" height="14" width="234" x="610" y="38"></rect>
-<text fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle" x="727" y="39">远景目标：业务级 RSI 引擎</text>
-<!-- 增强闭环四节点（菱形循环布局） -->
-<!-- 顶部：假设生成 -->
-<rect fill="#e0f2fe" height="42" rx="7" stroke="#0284c7" stroke-width="1.3" width="120" x="667" y="68"></rect>
-<text fill="#0f2942" font-size="12.5" font-weight="700" text-anchor="middle" x="727" y="87">假设生成</text>
-<text fill="#0369a1" font-size="10.5" text-anchor="middle" x="727" y="102">约束注入 + 定向变异</text>
-<!-- 右侧：隔离实验 -->
-<rect fill="#ffffff" height="42" rx="7" stroke="#0f2942" stroke-width="1.2" width="106" x="726" y="150"></rect>
-<text fill="#0f2942" font-size="12.5" font-weight="700" text-anchor="middle" x="779" y="169">隔离实验</text>
-<text fill="#475569" font-size="10.5" text-anchor="middle" x="779" y="184">ABO 1v1 公平测款</text>
-<!-- 底部：归因蒸馏 -->
-<rect fill="#ffffff" height="42" rx="7" stroke="#0f2942" stroke-width="1.2" width="120" x="667" y="232"></rect>
-<text fill="#0f2942" font-size="12.5" font-weight="700" text-anchor="middle" x="727" y="251">归因蒸馏</text>
-<text fill="#475569" font-size="10.5" text-anchor="middle" x="727" y="266">沉淀高置信度规则</text>
-<!-- 左侧：胜率抬升 -->
-<rect fill="#e0f2fe" height="42" rx="7" stroke="#0284c7" stroke-width="1.3" width="96" x="622" y="150"></rect>
-<text fill="#0f2942" font-size="12.5" font-weight="700" text-anchor="middle" x="670" y="169">胜率抬升</text>
-<text fill="#0369a1" font-size="10.5" text-anchor="middle" x="670" y="184">Winner 率持续提高</text>
-<!-- 顺时针闭环箭头 -->
-<path d="M 787 89 Q 802 115 786 146" fill="none" marker-end="url(#arrow-teal)" stroke="#0284c7" stroke-width="1.6"></path>
-<path d="M 786 196 Q 800 226 787 248" fill="none" marker-end="url(#arrow-teal)" stroke="#0284c7" stroke-width="1.6"></path>
-<path d="M 667 248 Q 652 226 664 196" fill="none" marker-end="url(#arrow-teal)" stroke="#0284c7" stroke-width="1.6"></path>
-<path d="M 664 146 Q 652 115 667 89" fill="none" marker-end="url(#arrow-teal)" stroke="#0284c7" stroke-width="1.6"></path>
-<text fill="#0f2942" font-size="11.5" font-weight="600" text-anchor="middle" x="727" y="298">正向递归增强闭环</text>
-</svg>
+<svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="图 1：从自动化流水线（Automation）到业务级 RSI 的演进推导">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+              </marker>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0284c7"/>
+              </marker>
+              <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f2942"/>
+              </marker>
+            </defs>
+
+            <!-- 背景 -->
+            <rect x="0" y="0" width="860" height="330" rx="8" fill="#ffffff"/>
+
+            <!-- 左栏：当前现状 -->
+            <rect x="16" y="16" width="234" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <rect x="16" y="16" width="234" height="36" rx="10" fill="#e2e8f0"/>
+            <rect x="16" y="38" width="234" height="14" fill="#e2e8f0"/>
+            <text x="133" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">当前现状：自动化闭环</text>
+
+            <!-- 左栏节点 -->
+            <rect x="66" y="72" width="158" height="44" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="145" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">1. 素材生成能力</text>
+            <text x="145" y="108" text-anchor="middle" font-size="11" fill="#64748b">按模板批量产出视频/图片</text>
+
+            <line x1="145" y1="116" x2="145" y2="144" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+            <rect x="66" y="148" width="158" height="44" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="145" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">2. 自动化投放能力</text>
+            <text x="145" y="184" text-anchor="middle" font-size="11" fill="#64748b">Meta API 建组/调价/启停</text>
+
+            <line x1="145" y1="192" x2="145" y2="220" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+            <rect x="66" y="224" width="158" height="44" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="145" y="244" text-anchor="middle" font-size="13" font-weight="600" fill="#0f2942">3. 数据查询能力</text>
+            <text x="145" y="260" text-anchor="middle" font-size="11" fill="#64748b">Insights 前端 &amp; MMP 转化</text>
+
+            <!-- 左侧虚线回环：无记忆盲目重跑 -->
+            <path d="M 66 246 L 44 246 L 44 94 L 62 94" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+            <text x="33" y="170" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 33 170)">无记忆盲目重跑</text>
+            <text x="133" y="296" text-anchor="middle" font-size="11.5" font-weight="500" fill="#475569">结果未改变下一轮假设准确率</text>
+
+            <!-- 连接箭头 1 -> 2 -->
+            <line x1="254" y1="165" x2="294" y2="165" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-teal)"/>
+            <text x="274" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">补齐</text>
+
+            <!-- 中栏：缺失的四块核心拼图 -->
+            <rect x="300" y="16" width="260" height="298" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+            <rect x="300" y="16" width="260" height="36" rx="10" fill="#0284c7"/>
+            <rect x="300" y="38" width="260" height="14" fill="#0284c7"/>
+            <text x="430" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">缺失的四块核心拼图</text>
+
+            <rect x="316" y="66" width="228" height="48" rx="7" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+            <text x="330" y="86" font-size="12.5" font-weight="700" fill="#0369a1">1. 分层抗噪 Bench</text>
+            <text x="330" y="104" font-size="11" fill="#475569">ABO 1v1 隔离考场 + 相对基线 Lift%</text>
+
+            <rect x="316" y="124" width="228" height="48" rx="7" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+            <text x="330" y="144" font-size="12.5" font-weight="700" fill="#0369a1">2. 异步状态机 &amp; 硬护栏</text>
+            <text x="330" y="162" font-size="11" fill="#475569">Propose-Validate-Execute 安全跨天</text>
+
+            <rect x="316" y="182" width="228" height="48" rx="7" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+            <text x="330" y="202" font-size="12.5" font-weight="700" fill="#0369a1">3. 结构化经验库 Playbook</text>
+            <text x="330" y="220" font-size="11" fill="#475569">Creative DNA 归因 + 置信度演化衰减</text>
+
+            <rect x="316" y="240" width="228" height="48" rx="7" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+            <text x="330" y="260" font-size="12.5" font-weight="700" fill="#0369a1">4. E&amp;E 可控变异算子</text>
+            <text x="330" y="278" font-size="11" fill="#475569">动态探索配比 + 5 大单点变异算子</text>
+
+            <!-- 连接箭头 2 -> 3 -->
+            <line x1="564" y1="165" x2="604" y2="165" stroke="#0f2942" stroke-width="2" marker-end="url(#arrow-navy)"/>
+            <text x="584" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#0f2942">演进</text>
+
+            <!-- 右栏：远景目标 -->
+            <rect x="610" y="16" width="234" height="298" rx="10" fill="#f8fafc" stroke="#0f2942" stroke-width="1.5"/>
+            <rect x="610" y="16" width="234" height="36" rx="10" fill="#0f2942"/>
+            <rect x="610" y="38" width="234" height="14" fill="#0f2942"/>
+            <text x="727" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">远景目标：业务级 RSI 引擎</text>
+
+            <!-- 增强闭环四节点（菱形循环布局） -->
+            <!-- 顶部：假设生成 -->
+            <rect x="667" y="68" width="120" height="42" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+            <text x="727" y="87" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2942">假设生成</text>
+            <text x="727" y="102" text-anchor="middle" font-size="10.5" fill="#0369a1">约束注入 + 定向变异</text>
+
+            <!-- 右侧：隔离实验 -->
+            <rect x="726" y="150" width="106" height="42" rx="7" fill="#ffffff" stroke="#0f2942" stroke-width="1.2"/>
+            <text x="779" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2942">隔离实验</text>
+            <text x="779" y="184" text-anchor="middle" font-size="10.5" fill="#475569">ABO 1v1 公平测款</text>
+
+            <!-- 底部：归因蒸馏 -->
+            <rect x="667" y="232" width="120" height="42" rx="7" fill="#ffffff" stroke="#0f2942" stroke-width="1.2"/>
+            <text x="727" y="251" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2942">归因蒸馏</text>
+            <text x="727" y="266" text-anchor="middle" font-size="10.5" fill="#475569">沉淀高置信度规则</text>
+
+            <!-- 左侧：胜率抬升 -->
+            <rect x="622" y="150" width="96" height="42" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>
+            <text x="670" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2942">胜率抬升</text>
+            <text x="670" y="184" text-anchor="middle" font-size="10.5" fill="#0369a1">Winner 率持续提高</text>
+
+            <!-- 顺时针闭环箭头 -->
+            <path d="M 787 89 Q 802 115 786 146" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+            <path d="M 786 196 Q 800 226 787 248" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+            <path d="M 667 248 Q 652 226 664 196" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+            <path d="M 664 146 Q 652 115 667 89" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+
+            <text x="727" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f2942">正向递归增强闭环</text>
+          </svg>
