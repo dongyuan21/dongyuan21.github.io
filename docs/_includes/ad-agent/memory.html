@@ -1,0 +1,12 @@
+<figure class="not-prose ad-fig-block">
+  <div class="ad-fig">
+    <p class="ad-fig-title">写入记忆，不等于刷新会话快照</p>
+    <div class="ad-fig-bands">
+      <div class="ad-fig-band">写入工具 <strong>memory_write</strong> → 长期记忆 / 当天日记</div>
+      <div class="ad-fig-band"><strong>当前会话：</strong>首次注入的记忆块保持冻结；<br>写入动作仍留在对话中</div>
+      <div class="ad-fig-band"><strong>后续读取：</strong>memory_read / memory_search 可获取新内容；<br>新会话可加载更新后的记忆</div>
+    </div>
+    <p class="ad-fig-callout"><strong>已知问题：</strong>旧的两步确认文案被写入日记；<br>具体反灌路径仍需调用记录核对。</p>
+  </div>
+  <figcaption>图 3：这是可见性机制，不是本次事故的逐步 trace。摘要记录了旧文案反灌现象，但具体经过哪条路径，仍需完整调用记录核对。</figcaption>
+</figure>
