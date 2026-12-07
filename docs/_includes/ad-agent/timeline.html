@@ -1,0 +1,77 @@
+<figure class="not-prose ad-fig-block">
+  <div class="ad-fig">
+    <p class="ad-fig-title">按时间顺序看这 10 分钟：597.5 秒是怎么一格格被吃掉的</p>
+    <p class="ad-fig-sub"><span>20:03:52 → 20:16:16（共 4 轮）</span><span>橙色为异常空转/故障段</span><span>绿色为正常业务段</span></p>
+    <div class="tl-turns">
+      <section class="tl-turn">
+        <div class="tl-meta">
+          <span><strong>20:03:52 → 20:08:09</strong> · 第 1 轮（共 <strong>257.7s</strong>）</span>
+          <span>14 次读工具仅 0.87s</span>
+        </div>
+        <div class="tl-bar" aria-hidden="true">
+          <span class="tl-seg slow" style="width:88.9%"></span>
+          <span class="tl-seg bad" style="width:11.1%"></span>
+        </div>
+        <ul class="tl-keys">
+          <li class="slow">串行 6 轮查数（229.0s）</li>
+          <li class="bad">发卡后白等 28.7s</li>
+        </ul>
+      </section>
+      <section class="tl-turn">
+        <div class="tl-meta">
+          <span><strong>20:09:40 → 20:11:48</strong> · 第 2 轮（共 <strong>128.0s</strong>）</span>
+          <span>2 次工具仅 0.11s</span>
+        </div>
+        <div class="tl-bar" aria-hidden="true">
+          <span class="tl-seg ok" style="width:33.6%"></span>
+          <span class="tl-seg bad" style="width:34.8%"></span>
+          <span class="tl-seg ok" style="width:31.6%"></span>
+        </div>
+        <ul class="tl-keys">
+          <li class="ok">正常处理（43.0s）</li>
+          <li class="bad">写日记空转 44.6s（工具 9.8ms）</li>
+          <li class="ok">最终回复（40.4s）</li>
+        </ul>
+      </section>
+      <section class="tl-turn">
+        <div class="tl-meta">
+          <span><strong>20:12:29 → 20:14:08</strong> · 第 3 轮（共 <strong>98.6s</strong>）</span>
+          <span>78.8k 触发压缩 · 缓存归零</span>
+        </div>
+        <div class="tl-bar" aria-hidden="true">
+          <span class="tl-seg slow" style="width:15.5%"></span>
+          <span class="tl-seg slow" style="width:56.9%"></span>
+          <span class="tl-seg bad" style="width:27.6%"></span>
+        </div>
+        <ul class="tl-keys">
+          <li class="slow">压缩 15.3s</li>
+          <li class="slow">缓存归零重算 + 漏字段补问（56.1s）</li>
+          <li class="bad">发卡后白等 27.2s</li>
+        </ul>
+      </section>
+      <section class="tl-turn">
+        <div class="tl-meta">
+          <span><strong>20:14:23 → 20:16:16</strong> · 第 4 轮（共 <strong>113.2s</strong>）</span>
+          <span>5 次工具 10.76s</span>
+        </div>
+        <div class="tl-bar" aria-hidden="true">
+          <span class="tl-seg bad" style="width:17.7%"></span>
+          <span class="tl-seg ok" style="width:72.8%"></span>
+          <span class="tl-seg bad" style="width:9.5%"></span>
+        </div>
+        <ul class="tl-keys">
+          <li class="bad">写日记 20.0s</li>
+          <li class="ok">预检与确认执行（82.4s，含接口 10.64s）</li>
+          <li class="bad">吞回复</li>
+        </ul>
+      </section>
+    </div>
+    <ul class="tl-legend">
+      <li class="ok">正常处理</li>
+      <li class="slow">串行/压缩/缓存重算</li>
+      <li class="bad">明显异常（<span class="tl-bit">发卡空转 55.9s</span> + <span class="tl-bit">写日记 64.6s</span> + <span class="tl-bit">终态吞回复</span>）</li>
+    </ul>
+    <p class="ad-fig-footer">按真实墙钟时间从上到下排列；16 次下游平台接口总共只占 11.36 秒（1.9%）。</p>
+  </div>
+  <figcaption>图 1：按时间顺序还原 20:03:52 → 20:16:16 的 4 轮耗时分布，异常段集中在中途空转与前缀重算。</figcaption>
+</figure>
