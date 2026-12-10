@@ -67,6 +67,25 @@ body {
   height: auto;
 }
 
+.prose.post-content figure.post-figure {
+  margin: 1.75rem 0 1.25rem;
+}
+
+.prose.post-content figure.post-figure img {
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.prose.post-content figure.post-figure figcaption {
+  margin: 0.55rem 0.15rem 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #64748b;
+}
+
 /* 投放搭子排障文的耗时条。窄分段不把字写进色块里，避免被裁掉。 */
 .ad-fig-block {
   margin: 1.6rem 0 0.2rem;
