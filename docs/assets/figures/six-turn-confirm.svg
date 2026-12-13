@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="448" viewBox="0 0 940 448" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, WenQuanYi Micro Hei, Droid Sans Fallback, sans-serif"><title>同一句「确认」，到底在确认哪几条？</title>
+<rect x="0" y="0" width="940" height="448" rx="0" fill="#FFFFFF"/>
+<text x="34" y="51" font-size="27" font-weight="650" fill="#2A4452" text-anchor="start">同一句「确认」，到底在确认哪几条？</text>
+<path d="M34 73 L906 73" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<path d="M34 387 L906 387" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="425" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="start">局部选择改变了要创建的对象。先把新范围列给人看，旧清单随即失去提交资格。</text>
+<text x="34" y="114" font-size="19" font-weight="650" fill="#8A5318" text-anchor="start">评审时的本地复现</text>
+<text x="906" y="114" font-size="16" font-weight="400" fill="#526F7A" text-anchor="end">模拟分类器与投放平台</text>
+<text x="34" y="261" font-size="19" font-weight="650" fill="#0B6A5A" text-anchor="start">重构后的处理规则</text>
+<text x="906" y="261" font-size="16" font-weight="400" fill="#526F7A" text-anchor="end">明确选中一条时的状态变化示意</text>
+<rect x="34" y="132" width="191" height="85" rx="9" fill="#EFF4F6"/>
+<text x="129.5" y="166" font-size="18" font-weight="650" fill="#2A4452" text-anchor="middle">清单有 3 条</text>
+<text x="129.5" y="195" font-size="16" font-weight="450" fill="#2A4452" text-anchor="middle">第 1、2、3 条</text>
+<path d="M231 175 L255 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M248 170 L255 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M248 180 L255 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="261" y="132" width="191" height="85" rx="9" fill="#FBF2E6"/>
+<text x="356.5" y="166" font-size="18" font-weight="650" fill="#8A5318" text-anchor="middle">问是否只投第 1 条</text>
+<text x="356.5" y="195" font-size="16" font-weight="450" fill="#8A5318" text-anchor="middle">聊天内容变了</text>
+<path d="M458 175 L482 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M475 170 L482 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M475 180 L482 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="488" y="132" width="191" height="85" rx="9" fill="#FBF2E6"/>
+<text x="583.5" y="166" font-size="18" font-weight="650" fill="#8A5318" text-anchor="middle">收到「确认」</text>
+<text x="583.5" y="195" font-size="16" font-weight="450" fill="#8A5318" text-anchor="middle">旧清单仍有 3 条</text>
+<path d="M685 175 L709 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M702 170 L709 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M702 180 L709 175" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="715" y="132" width="191" height="85" rx="9" fill="#FBF2E6"/>
+<text x="810.5" y="166" font-size="18" font-weight="650" fill="#8A5318" text-anchor="middle">模拟提交 3 条</text>
+<text x="810.5" y="195" font-size="16" font-weight="450" fill="#8A5318" text-anchor="middle">包括第 2、3 条</text>
+<rect x="34" y="281" width="191" height="85" rx="9" fill="#EFF4F6"/>
+<text x="129.5" y="315" font-size="18" font-weight="650" fill="#2A4452" text-anchor="middle">清单有 3 条</text>
+<text x="129.5" y="344" font-size="16" font-weight="450" fill="#2A4452" text-anchor="middle">第 1、2、3 条</text>
+<path d="M231 324 L255 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M248 319 L255 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M248 329 L255 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="261" y="281" width="191" height="85" rx="9" fill="#EDF6F4"/>
+<text x="356.5" y="315" font-size="18" font-weight="650" fill="#0B6A5A" text-anchor="middle">只选第 1 条</text>
+<text x="356.5" y="344" font-size="16" font-weight="450" fill="#0B6A5A" text-anchor="middle">原清单失效</text>
+<path d="M458 324 L482 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M475 319 L482 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M475 329 L482 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="488" y="281" width="191" height="85" rx="9" fill="#EDF6F4"/>
+<text x="583.5" y="315" font-size="18" font-weight="650" fill="#0B6A5A" text-anchor="middle">重新展示 1 条</text>
+<text x="583.5" y="344" font-size="16" font-weight="450" fill="#0B6A5A" text-anchor="middle">此时提交 0 条</text>
+<path d="M685 324 L709 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M702 319 L709 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M702 329 L709 324" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="715" y="281" width="191" height="85" rx="9" fill="#EDF6F4"/>
+<text x="810.5" y="315" font-size="18" font-weight="650" fill="#0B6A5A" text-anchor="middle">等待本人授权</text>
+<text x="810.5" y="344" font-size="16" font-weight="450" fill="#0B6A5A" text-anchor="middle">上限为这 1 条</text>
+</svg>

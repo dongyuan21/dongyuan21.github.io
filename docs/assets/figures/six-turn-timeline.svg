@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="478" viewBox="0 0 940 478" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, WenQuanYi Micro Hei, Droid Sans Fallback, sans-serif"><title>草案就绪前的 200 秒</title>
+<rect x="0" y="0" width="940" height="478" rx="0" fill="#FFFFFF"/>
+<text x="34" y="51" font-size="27" font-weight="650" fill="#2A4452" text-anchor="start">草案就绪前的 200 秒</text>
+<path d="M34 73 L906 73" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<path d="M34 417 L906 417" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="455" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="start">第 200 秒草案就绪。第 211 秒本人确认，第 213 秒平台受理。后两步单独计时。</text>
+<rect x="34" y="98" width="16" height="16" rx="3" fill="#0B6A5A"/>
+<text x="60" y="112" font-size="17" font-weight="500" fill="#2A4452" text-anchor="start">每轮响应区间共 130 秒</text>
+<rect x="305" y="98" width="16" height="16" rx="3" fill="#E0EBEF"/>
+<text x="331" y="112" font-size="17" font-weight="500" fill="#2A4452" text-anchor="start">轮间空档共 70 秒</text>
+<text x="906" y="112" font-size="16" font-weight="400" fill="#526F7A" text-anchor="end">会话 Chat 1466</text>
+<rect x="34" y="145" width="872" height="42" rx="0" fill="#E0EBEF"/>
+<rect x="34" y="145" width="47.96" height="42" rx="0" fill="#0B6A5A"/>
+<text x="57.980000000000004" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="34" y="244" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="48" y="266" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">1</text>
+<text x="73" y="266" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">0–11 秒</text>
+<text x="182" y="266" font-size="16.5" font-weight="400" fill="#2A4452" text-anchor="start">提交表单，缺 6 条</text>
+<rect x="164.8" y="145" width="170.04000000000002" height="42" rx="0" fill="#0B6A5A"/>
+<text x="249.82000000000002" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="34" y="296" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="48" y="318" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">2</text>
+<text x="73" y="318" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">30–69 秒</text>
+<text x="182" y="318" font-size="16.5" font-weight="400" fill="#2A4452" text-anchor="start">去掉后缀再查，仍有 6 条冲突</text>
+<rect x="395.88000000000005" y="145" width="52.32000000000001" height="42" rx="0" fill="#0B6A5A"/>
+<text x="422.0400000000001" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="34" y="348" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="48" y="370" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">3</text>
+<text x="73" y="370" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">83–95 秒</text>
+<text x="182" y="370" font-size="16.5" font-weight="400" fill="#2A4452" text-anchor="start">小发建议从第 11 条开始补</text>
+<rect x="487.44000000000005" y="145" width="43.6" height="42" rx="0" fill="#0B6A5A"/>
+<text x="509.24000000000007" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="475" y="244" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="489" y="266" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">4</text>
+<text x="514" y="266" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">104–114 秒</text>
+<text x="623" y="266" font-size="16.5" font-weight="650" fill="#8A5318" text-anchor="start">接受建议，却被告知无法修订</text>
+<rect x="613.88" y="145" width="126.44000000000001" height="42" rx="0" fill="#0B6A5A"/>
+<text x="677.1" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="475" y="296" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="489" y="318" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">5</text>
+<text x="514" y="318" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">133–162 秒</text>
+<text x="623" y="318" font-size="16.5" font-weight="400" fill="#2A4452" text-anchor="start">再补 6 条，其中 4 条仍有冲突</text>
+<rect x="779.5600000000001" y="145" width="126.44000000000001" height="42" rx="0" fill="#0B6A5A"/>
+<text x="842.7800000000001" y="173" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="475" y="348" width="29" height="29" rx="6" fill="#EDF6F4"/>
+<text x="489" y="370" font-size="17" font-weight="650" fill="#0B6A5A" text-anchor="middle">6</text>
+<text x="514" y="370" font-size="16" font-weight="500" fill="#526F7A" text-anchor="start">171–200 秒</text>
+<text x="623" y="370" font-size="16.5" font-weight="400" fill="#2A4452" text-anchor="start">输入「继续」，终于凑齐 10 条</text>
+<path d="M34 187 L34 195" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="217" font-size="15" font-weight="400" fill="#526F7A" text-anchor="start">0 秒</text>
+<path d="M252.00000000000003 187 L252.00000000000003 195" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="252.00000000000003" y="217" font-size="15" font-weight="400" fill="#526F7A" text-anchor="middle">50 秒</text>
+<path d="M470.00000000000006 187 L470.00000000000006 195" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="470.00000000000006" y="217" font-size="15" font-weight="400" fill="#526F7A" text-anchor="middle">100 秒</text>
+<path d="M688 187 L688 195" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="688" y="217" font-size="15" font-weight="400" fill="#526F7A" text-anchor="middle">150 秒</text>
+<path d="M906.0000000000001 187 L906.0000000000001 195" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="906.0000000000001" y="217" font-size="15" font-weight="400" fill="#526F7A" text-anchor="end">200 秒</text>
+</svg>

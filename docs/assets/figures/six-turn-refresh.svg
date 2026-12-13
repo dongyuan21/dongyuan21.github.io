@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="416" viewBox="0 0 940 416" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, WenQuanYi Micro Hei, Droid Sans Fallback, sans-serif"><title>第 10 秒，浏览器悄悄刷新了一次</title>
+<rect x="0" y="0" width="940" height="416" rx="0" fill="#FFFFFF"/>
+<text x="34" y="51" font-size="27" font-weight="650" fill="#2A4452" text-anchor="start">第 10 秒，浏览器悄悄刷新了一次</text>
+<path d="M34 73 L906 73" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<path d="M34 355 L906 355" stroke="#B7CCC8" stroke-width="1" stroke-dasharray="none"/>
+<text x="34" y="393" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="start">修复只拦住处理中的同会话自动刷新。用户真的切走时，旧操作依然失效。</text>
+<text x="253" y="118" font-size="18" font-weight="600" fill="#2A4452" text-anchor="middle">用户追问预算</text>
+<text x="440" y="118" font-size="18" font-weight="600" fill="#2A4452" text-anchor="middle">静默约 10 秒</text>
+<text x="627" y="118" font-size="18" font-weight="600" fill="#2A4452" text-anchor="middle">模型答完</text>
+<text x="814" y="118" font-size="18" font-weight="600" fill="#2A4452" text-anchor="middle">用户看到</text>
+<text x="34" y="171" font-size="18" font-weight="650" fill="#8A5318" text-anchor="start">修复前</text>
+<text x="34" y="199" font-size="15" font-weight="450" fill="#526F7A" text-anchor="start">会话 Chat 10754</text>
+<rect x="174" y="145" width="158" height="78" rx="9" fill="#EFF4F6"/>
+<text x="253" y="178" font-size="17" font-weight="600" fill="#2A4452" text-anchor="middle">等待回答</text>
+<text x="253" y="203" font-size="15" font-weight="400" fill="#526F7A" text-anchor="middle">已打开清单</text>
+<path d="M337 184 L356 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M349 179 L356 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M349 189 L356 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="361" y="145" width="158" height="78" rx="9" fill="#FBF2E6"/>
+<text x="440" y="178" font-size="17" font-weight="600" fill="#8A5318" text-anchor="middle">换了订阅</text>
+<text x="440" y="203" font-size="15" font-weight="400" fill="#8A5318" text-anchor="middle">自动刷新</text>
+<path d="M524 184 L543 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M536 179 L543 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M536 189 L543 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="548" y="145" width="158" height="78" rx="9" fill="#FBF2E6"/>
+<text x="627" y="178" font-size="17" font-weight="600" fill="#8A5318" text-anchor="middle">旧订阅已失效</text>
+<text x="627" y="203" font-size="15" font-weight="400" fill="#8A5318" text-anchor="middle">16.00 秒</text>
+<path d="M711 184 L730 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M723 179 L730 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M723 189 L730 184" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="735" y="145" width="158" height="78" rx="9" fill="#FBF2E6"/>
+<text x="814" y="178" font-size="17" font-weight="600" fill="#8A5318" text-anchor="middle">回复和清单丢失</text>
+<text x="814" y="203" font-size="15" font-weight="400" fill="#8A5318" text-anchor="middle">刷新也找不回</text>
+<text x="34" y="279" font-size="18" font-weight="650" fill="#0B6A5A" text-anchor="start">修复后</text>
+<text x="34" y="307" font-size="15" font-weight="450" fill="#526F7A" text-anchor="start">会话 Chat 10872</text>
+<rect x="174" y="253" width="158" height="78" rx="9" fill="#EFF4F6"/>
+<text x="253" y="286" font-size="17" font-weight="600" fill="#2A4452" text-anchor="middle">等待回答</text>
+<text x="253" y="311" font-size="15" font-weight="400" fill="#526F7A" text-anchor="middle">已打开清单</text>
+<path d="M337 292 L356 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M349 287 L356 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M349 297 L356 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="361" y="253" width="158" height="78" rx="9" fill="#EDF6F4"/>
+<text x="440" y="286" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="middle">保留订阅</text>
+<text x="440" y="311" font-size="15" font-weight="400" fill="#0B6A5A" text-anchor="middle">自动刷新</text>
+<path d="M524 292 L543 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M536 287 L543 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M536 297 L543 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="548" y="253" width="158" height="78" rx="9" fill="#EDF6F4"/>
+<text x="627" y="286" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="middle">原订阅仍有效</text>
+<text x="627" y="311" font-size="15" font-weight="400" fill="#0B6A5A" text-anchor="middle">16.19 秒</text>
+<path d="M711 292 L730 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M723 287 L730 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<path d="M723 297 L730 292" stroke="#89A4A0" stroke-width="2" stroke-dasharray="none"/>
+<rect x="735" y="253" width="158" height="78" rx="9" fill="#EDF6F4"/>
+<text x="814" y="286" font-size="17" font-weight="600" fill="#0B6A5A" text-anchor="middle">回复和清单都在</text>
+<text x="814" y="311" font-size="15" font-weight="400" fill="#0B6A5A" text-anchor="middle">刷新后可读</text>
+</svg>
