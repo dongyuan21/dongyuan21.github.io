@@ -91,13 +91,15 @@ body {
   color: #64748b;
 }
 
-/* 六轮补素材文的 SVG 按 940px 绘制。窄屏保持可阅读字号，多出来的宽度在图内横滑。 */
-.prose.post-content figure.six-fig {
+/* 按较宽画布绘制的图。窄屏保持可阅读字号，多出来的宽度在图内横滑。 */
+.prose.post-content figure.six-fig,
+.prose.post-content figure.fig-pan {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.prose.post-content figure.six-fig img {
+.prose.post-content figure.six-fig img,
+.prose.post-content figure.fig-pan img {
   width: 100%;
   min-width: 720px;
   max-width: none;
