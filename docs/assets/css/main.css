@@ -42,11 +42,12 @@ body {
   font-size: inherit;
 }
 
-/* 中文标题按标点换行。balance 会为了两行齐长，把「优化」从中间拆开。 */
+/* 标题按栏宽排满再换行。keep-all 会把整段中文当成一个词，只在英文空格处折行，第一行右边留出大片空白。balance 会为了两行齐长，把「优化」从中间拆开。词内部用字间连接符保住。 */
 .drawer-content li h2,
 .prose.post-content h1.title {
   text-wrap: wrap;
-  word-break: keep-all;
+  word-break: normal;
+  line-break: strict;
   overflow-wrap: break-word;
 }
 
