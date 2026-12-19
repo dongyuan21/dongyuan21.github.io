@@ -5,7 +5,7 @@ date: 2026-10-28 12:00:00 +0800
 slug: pi-runloop
 ---
 
-> 面向面试口述与宿主实现：用「一步一改」把会写的五步循环，长成 Pi 1.1.0 风格的 Harness。
+> 面试口述用。从一份能跑的五步循环出发，每次只加一个需求，收到 Pi 1.1.0 的 `runLoop`。
 >
 > 对照源码：`packages/agent/src/agent-loop.ts` 的 `runLoop`（约 L163–321），版本 **pi 1.1.0**。
 
@@ -18,23 +18,23 @@ slug: pi-runloop
 
 ## 开篇：业界一句话，我们怎么长成宿主
 
-业界对 Agent Loop 的短口径几乎是同一句：
+业界把 Agent Loop 收成一句：
 
 > **LLM + tools in a loop**
 
-模型说话、要工具就执行、把结果写回、再问模型——直到模型不再要工具，或预算用尽。
+模型说话、要工具就执行、把结果写回、再问模型，直到它不再要工具，或者预算用尽。
 
-这句话够过面 1、面 2 开场。但虾皮面 3 爱抠「你是会画五个框，还是真写过宿主」。区别不在多背几个名词，而在控制面：跑着能不能插话、工具前有没有门禁、本轮停了还有没有下一意图排队。
+这句话够过面 1、面 2 的开场。虾皮面 3 会追问：你是只会画五个框，还是真写过宿主。他们抠的是控制面。跑着能不能插话，工具前有没有门禁，这一轮停了还有没有下一句在排队。
 
-本文只做一件事：**从一份会实现的五步伪代码出发，每版只加一个实际需求**，最后长得像 Pi 的 `runLoop`。不抄 300 行源码，只保留你面试能画、能讲的骨架。
+写法就一个：从一份能跑的五步伪代码出发，每一版只加一个需求，最后形状接近 Pi 的 `runLoop`。300 行源码不搬过来，留下面试时能画、能讲的骨架。
 
-你伪代码里的 `buildContext`，在 Pi 里会拆成 `prepareNextTurn` / `transformContext` / `convertToLlm` 一类钩子——上下文组装和压缩是 Harness 的职责，不是模型自己变聪明。这块我们约好以后细抠，文中先一笔带过。
+伪代码里的 `buildContext`，Pi 拆成 `prepareNextTurn` / `transformContext` / `convertToLlm` 这一类钩子。拼上下文、做压缩，是 Harness 的事，不是模型自己变聪明。这块约好以后再抠，这里先放过。
 
 ---
 
 ## 读代码前：三类状态（别猜共享变量）
 
-光盯 `while` 会猜。先分清状态落在哪一层。
+只盯着 `while` 容易猜错共享变量。先分清状态落在哪一层。
 
 ### A. 内层调度变量（loop 自己 `let`，每圈改）
 
@@ -54,13 +54,13 @@ slug: pi-runloop
 | `newMessages` | `runLoop` 内 | 本次 run 新产生的消息；结束时 `agent_end` |
 | `steeringQueue` / `followUpQueue` | `Agent` 实例上 | UI 入队；loop 经 `getSteeringMessages` / `getFollowUpMessages` 取出 |
 
-`signal` 像急停开关：开跑时接上，**不是**内层 while 条件里的标志位。`aborted` 是 I/O 被掐断后的 `stopReason`，不是模型「输出」的业务词。
+`signal` 像急停开关，开跑时接上。它不写进内层 `while` 的条件。`aborted` 是 I/O 被掐断之后的 `stopReason`，不是模型自己说出的一个业务词。
 
 ### C. 回调（共享能力，不是共享数据）
 
 `beforeToolCall`、`finishTurn`、`getSteeringMessages`、`getFollowUpMessages`… 挂在 `config` 上，loop 到点调用。
 
-**口诀：** 先看 B（run 从哪来、取消令牌谁持有）→ 再看 A（while 怎么转）→ 最后看 C（钩子）。
+读的顺序：先看 B（这次 run 从哪来、取消令牌在谁手里），再看 A（`while` 怎么转），最后看 C（钩子）。
 
 ## V0 — 最简五步（可口述开场）
 
@@ -95,20 +95,20 @@ async function agentLoop(task: string, tools: Tool[]) {
 }
 ```
 
-口述时记住四件事：
+口述时带上这四件：
 
 1. **先 `callModel`**：工具是模型输出里带的，宿主只校验/执行，不替模型「选」。
 2. **assistant 先入 history**，再跑工具。
 3. **结果用 `role: "tool"` 写回**（带上 `toolCallId`），否则下一圈模型对不上调用。
 4. **停机**：无 `toolCalls`，或 `MAX_TURNS` 顶满。
 
-这已经是「会实现」的及格线。问题在下一拍：一旦要支持「跑着还能插话」，`return` 就把整条函数掐死了——连检查队列的机会都没有。
+这样已经能跑。下一拍要支持「跑着还能插话」时，`return` 会把整个函数掐死，连看一眼队列的机会都没有。
 
 ---
 
 ## V1 — 内层控制流：用标志位代替 `return`
 
-**只改控制流，不加新功能。** 行为暂时和 V0 一样，但形状开始像 Pi 的内层：`hasMoreToolCalls` 为假时，是「本层该停了」，不是「函数立刻结束」。
+这一版只改控制流，不加功能。跑起来暂时和 V0 一样。`hasMoreToolCalls` 变成假，表示这一层该停了，函数先不退出。形状开始像 Pi 的内层。
 
 ```ts
 async function agentLoop(task: string, tools: Tool[]) {
@@ -138,9 +138,9 @@ async function agentLoop(task: string, tools: Tool[]) {
 }
 ```
 
-相对 V0，**唯一实质变化**：`return reply` → `hasMoreToolCalls = false`，函数末尾再返回。
+相对 V0，实质只改了一处：`return reply` 换成 `hasMoreToolCalls = false`，函数末尾再返回。
 
-为什么要这一步？因为后面要加 steering：没有 toolCalls 时，还可能有用户插话在队列里。若直接 `return`，插话永远进不了当前轮。V1 把「停」从「退出函数」改成「退出条件可扩展」——这是内层长成双层调度的地基。
+这一步是给 steering 留的。没有 toolCalls 时，队列里可能还有用户插话。直接 `return`，这句插话进不了当前轮。停的条件以后还能再加，不用一停就把函数退出去。
 
 ---
 
@@ -158,20 +158,18 @@ Agent 还在转（等模型，或刚跑完工具、准备再问模型），用�
 | 语义 | 改**当前轮**意图 | **下一意图**，本轮收束后再开 |
 | 类比 Codex | 更像跑着还能「引导」 | 更像任务「排队」 |
 
-不是一个队列两种叫法：**同一句用户输入，进哪条语义，取决于 Agent 当时停没停得下来。**
+同一句用户输入进哪条队列，看当时 Agent 还在不在转。还在转，就是改当前轮；已经停了，才是下一句。
 
-### 机制：不是 `await` 魔法
+### 机制：`await` 和检查点是两截
 
-很多人问：用户输入怎么「立即」插进来？和 TypeScript 的 `await` 有关吗？
-
-有关系，但分两截：
+用户输入怎么插进来，和 TypeScript 的 `await` 有关，但只占一半：
 
 1. **收集**：`await callModel` / `await execute` 时，当前 loop 让出事件循环；UI 回调仍能收键盘，把消息推进一个**队列**。
 2. **插入**：loop 从 await 回来后，在你写的**检查点**主动调 `getSteeringMessages()`，把队列捞进 `messages`。
 
-所以：**`await` 只提供空档；插入点是 Harness 设的 checkpoint。** 没有第二步，队列里堆着也进不了下一轮模型。
+`await` 只是把事件循环让出去。队列里的消息要进下一轮，还得在检查点主动捞。没写这一步，字打进去了也到不了模型。
 
-Java 里同一套更直白——多线程 + 线程安全队列：
+Java 里同一套更直白，就是多线程加一个线程安全队列：
 
 ```java
 BlockingQueue<Message> steeringQueue = new LinkedBlockingQueue<>();
@@ -179,16 +177,16 @@ BlockingQueue<Message> steeringQueue = new LinkedBlockingQueue<>();
 // 线程 B：agent 循环只在两个检查点 drain / poll
 ```
 
-语言不同，控制面相同：**队列 + 检查点**。
+语言不同，控制面还是那两个：队列，检查点。
 
 ### 为什么要两处捞？
 
 用户可能落在两个不同空档：
 
 1. **问模型前**：把已有的 `pending` 推进 history，再 `callModel`——否则模型还按旧意图答。
-2. **工具跑完后再捞**：真正耗时的往往是 `execute`；用户多半在工具 I/O 时打字。漏了这里：
-   - 若后面还有 toolCalls → 仍算 steering，但会先按错方向再调一次模型（晚半拍）；
-   - 若已经没有 toolCalls → 内层直接停，这句插话会**丢**，或被外层当成 follow-up（语义也变了：不是改当前轮，而是停完再开）。
+2. **工具跑完后再捞**：真正耗时的往往是 `execute`，用户多半在工具 I/O 时打字。这里漏了会出两种情况：
+   - 后面还有 toolCalls：仍算 steering，但会先按错方向再调一次模型，晚半拍；
+   - 已经没有 toolCalls：内层直接停。这句插话要么丢，要么被外层当成 follow-up。语义变了，变成停完再开，不再是改当前轮。
 
 时间线：
 
@@ -239,7 +237,7 @@ async function agentLoop(task: string, tools: Tool[], config: {
 }
 ```
 
-内层条件变成：`hasMoreToolCalls || pendingMessages.length > 0`。没有工具、也没有新插话，内层才停。此时还**没有**外层 follow-up。
+内层条件变成 `hasMoreToolCalls || pendingMessages.length > 0`。没有工具，也没有新插话，内层才停。到这里还没有外层 follow-up。
 
 ---
 
@@ -247,9 +245,9 @@ async function agentLoop(task: string, tools: Tool[], config: {
 
 ### 实际需求
 
-Data Agent 跑 SQL：不能模型说啥就 exec 啥。要有白名单、危险语句拦截、副作用门禁。工具不是直接 `execute`——这是证明 **Harness ≠ 裸循环** 的地方，虾皮面 3 爱抠。
+Data Agent 跑 SQL，不能模型说什么就 exec 什么。要有白名单、危险语句拦截、副作用门禁。工具不直接 `execute`。虾皮面 3 爱问的就是这块：Harness 和裸循环差在哪。
 
-Pi 在真正执行前调 `beforeToolCall`；返回 `{ block: true, reason }` 则拦截。**被拦也要写回一条 tool 角色的结果**（错误/拒绝），不能跳过写回——否则模型侧挂着未完成的 toolCall，下一圈对不齐。
+Pi 在真正执行前调 `beforeToolCall`。返回 `{ block: true, reason }` 就拦住。拦住了也要写回一条 `role: "tool"` 的结果，内容是错误或拒绝。跳过写回的话，模型那边还挂着一个没完成的 toolCall，下一圈对不齐。
 
 ### 只改执行那一小段
 
@@ -271,7 +269,7 @@ for (const call of reply.toolCalls) {
 }
 ```
 
-其余循环、steering 检查点都不动。面试口述一句：**宿主不选工具，但可以在执行前 block，并保证 tool 写回完整。**
+其余循环和 steering 的检查点都不动。口述时带一句：宿主不替模型选工具，但可以在执行前 block，并且 tool 结果要写全。
 
 ---
 
@@ -279,7 +277,7 @@ for (const call of reply.toolCalls) {
 
 ### 实际需求
 
-只靠 `MAX_TURNS` 太粗。生产上还要：
+只靠 `MAX_TURNS` 太粗。线上还要这两件事：
 
 - 模型报错 / 用户取消（`aborted`）→ 立刻收束，别假装还能再转；
 - 业务侧明确说「这一轮结束了」（`finishTurn` → `end`），或「再给我一圈上下文-only」（`continue`）。
@@ -312,7 +310,7 @@ Pi 里：`stopReason === "error" | "aborted"` 会 `finishTurn` 后直接结束�
     pendingMessages = (await config.getSteeringMessages?.()) || []
 ```
 
-和「只有 `MAX_TURNS`」对比：步数预算仍可保留，但真正的控制面是 **abort + `finishTurn`**。Pi 没有另搞一套业务五态状态机；停机钩子就够答「你怎么优雅停」。
+`MAX_TURNS` 可以留着当步数预算。真正用来停的是 abort 和 `finishTurn`。Pi 没有再套一层业务状态机。问「你怎么停」，讲这两个钩子就行。
 
 ---
 
@@ -320,9 +318,9 @@ Pi 里：`stopReason === "error" | "aborted"` 会 `finishTurn` 后直接结束�
 
 ### 实际需求
 
-内层停了（没工具、没 steering），用户又发了一句新任务：「刚才那个查完了，再帮我看下退货率。」这不是改当前轮，而是**本轮已停后再开下一意图**——follow-up。
+内层停了，没有工具，也没有 steering。用户又发了一句：「刚才那个查完了，再帮我看下退货率。」这句不是改当前轮，是这一轮已经停干净，再开下一句。这就是 follow-up。
 
-Pi 的形状：外层 `while (true)` 包住内层；内层自然停后调 `getFollowUpMessages()`，有货就把它们设成 `pendingMessages`，再进内层；没有就 `break`。
+Pi 的形状是外层 `while (true)` 包住内层。内层自己停了以后调 `getFollowUpMessages()`。有消息就放进 `pendingMessages`，再进内层；没有就 `break`。
 
 ### 骨架（只看嵌套，细节沿用 V2–V4）
 
@@ -393,7 +391,7 @@ async function agentLoop(task: string, tools: Tool[], config: AgentLoopConfig) {
 }
 ```
 
-记住一句话：**steering 改当前轮；follow-up 等当前轮停干净再开。** 答不出这层，容易被判成「只会 `while true` 调 API」。
+steering 改当前轮。follow-up 等当前轮停干净再开。这层说不清，容易被听成只会 `while (true)` 调 API。
 
 ---
 
@@ -407,14 +405,14 @@ async function agentLoop(task: string, tools: Tool[], config: AgentLoopConfig) {
 | V3 执行前门禁 | `beforeToolCall`（`block` 时仍写回错误 tool 结果） |
 | V4 停机 | `stopReason` error/aborted；`finishTurn` → `end` / `continue` |
 | V5 外层排队 | `getFollowUpMessages`；外层 `while (true)` |
-| （加分，本文未展开）执行策略 | `executeToolCalls` 默认可并行；`stopReason === "length"` 整批失败防截断参数 |
+| （加分，这篇没展开）执行策略 | `executeToolCalls` 默认可并行；`stopReason === "length"` 整批失败防截断参数 |
 | （以后细抠）拼上下文 | `prepareNextTurn` → `prepareRequest`；另有 transform / convertToLlm 一类钩子 |
 
-你代码里的 `buildContext`，对应的就是「拼上下文是 Harness 职责」——面试先认这句，细节留到下一篇。
+你代码里的 `buildContext`，对应的就是「拼上下文是 Harness 的事」。面试先把这句说清楚，细节留到下一篇。
 
 ### 口述收口（可直接用）
 
-> 虾皮要的 Agent Loop，业界口径是「LLM + tools in a loop」。我用五步展开讲上下文与停机，再用 Pi `runLoop` 的双层调度（steering / follow-up）和工具前钩子（`beforeToolCall`）证明做过宿主，不是背五个框。
+> 虾皮问 Agent Loop，业界就一句「LLM + tools in a loop」。我用五步讲上下文和停机，再用 Pi `runLoop` 的双层调度（steering / follow-up）和工具前的 `beforeToolCall`，说明宿主是自己写的，不是背了五个框。
 
 ---
 
@@ -440,4 +438,4 @@ async function agentLoop(task: string, tools: Tool[], config: AgentLoopConfig) {
 
 基于 **pi 1.1.0** 整理。源码入口：`packages/agent/src/agent-loop.ts` 的 `runLoop`（约 L163–321）。本地对照路径示例：`/workspace/pi/packages/agent/src/agent-loop.ts`。
 
-下一步若继续啃：把 `buildContext` 拆成 Pi 的 context 钩子链，或补上 `executeToolCalls` 的并行与 `length` 整批失败——都是「像真引擎」的加分项，可以另开一篇一步一改。
+下一步若继续啃，可以把 `buildContext` 拆成 Pi 的 context 钩子链，或者补上 `executeToolCalls` 的并行，以及 `length` 时整批失败。另开一篇，还是一次只加一个。
