@@ -42,8 +42,12 @@ body {
   font-size: inherit;
 }
 
-.drawer-content li h2 {
-  text-wrap: balance;
+/* 中文标题按标点换行。balance 会为了两行齐长，把「优化」从中间拆开。 */
+.drawer-content li h2,
+.prose.post-content h1.title {
+  text-wrap: wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .prose.post-content p,
@@ -53,7 +57,6 @@ body {
 }
 
 .prose.post-content h1.title {
-  text-wrap: balance;
   line-height: 1.3;
 }
 
