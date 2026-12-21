@@ -34,10 +34,10 @@ resume_subtitle: English CV · Beijing
 *Jul. 2026 – Present*
 
 - Independently built a CLI so an agent can reuse animation and materials from design source files, or create an editable game project from a reference video.
-- At the GPT-5.6 stage, kept model-call cost under $1 per video and beat that period's video-generation workflow on gameplay-rule compliance and visual structural integrity. [Technical report](https://arxiv.org/abs/2612.17416)
 - Store operation sequences, animation timing, and asset references separately. Texture swaps and rhythm changes reuse the original operations; after a layout change, the result is checked again against the gameplay rules.
-- Gameplay rules are described with JSON Schema and rendered frame by frame in headless Chromium. Saved projects can be replayed and exported without the model.
+- Gameplay rules are described with a custom schema and rendered frame by frame in headless Chromium. Saved projects can be replayed and exported without the model.
 - Supports simulated on-device rendering and a digital human explaining from a script, with constraints on composition and visual style.
+- [arXiv technical report](https://arxiv.org/abs/2612.17416): called Blender and operated AE. Reached a strong level of cost and output volume in the GPT-5.6 period.
 
 ### [Brazil AI Voice-Chat App](https://finance.sina.com.cn/roll/2025-09-16/doc-infqsnvn0800913.shtml)  
 *Oct. 2024 – Dec. 2025*
