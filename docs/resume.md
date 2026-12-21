@@ -34,7 +34,7 @@ resume_subtitle: English CV · Beijing
 *Jul. 2026 – Present*
 
 - Independently built a CLI so an agent can reuse animation and materials from design source files, or create an editable game project from a reference video.
-- In one batch, exported 72 videos in 2 hours; 50 passed internal review and were launched. Model-call cost per video was under $1. [Technical report](https://arxiv.org/abs/2612.17416)
+- The technical report records the GPT-5.6 lead: model-call cost under $1 per video, with higher gameplay-rule compliance, visual structural integrity, and internal-review acceptance than the video-generation workflow of that period. It does not represent the current level. [Technical report](https://arxiv.org/abs/2612.17416)
 - Store operation sequences, animation timing, and asset references separately. Texture swaps and rhythm changes reuse the original operations; after a layout change, the result is checked again against the gameplay rules.
 - Gameplay rules are described with JSON Schema and rendered frame by frame in headless Chromium. Saved projects can be replayed and exported without the model.
 - Supports simulated on-device rendering and a digital human explaining from a script, with constraints on composition and visual style.
