@@ -1,4 +1,7 @@
 {%- assign t = include.text -%}
+{%- assign t = t | replace: "改广告预算", "改⁠广⁠告⁠预⁠算" -%}
+{%- assign t = t | replace: "广告预算", "广⁠告⁠预⁠算" -%}
+{%- assign t = t | replace: "线上数据", "线⁠上⁠数⁠据" -%}
 {%- assign t = t | replace: "推理深度", "推⁠理⁠深⁠度" -%}
 {%- assign t = t | replace: "一千三", "一⁠千⁠三" -%}
 {%- assign t = t | replace: "哪几块", "哪⁠几⁠块" -%}
